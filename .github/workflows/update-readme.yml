@@ -1,0 +1,73 @@
+name: Update Profile README (Webhook & Dispatch)
+
+on:
+  repository_dispatch:
+    types: [new_project_published]
+  workflow_dispatch:
+    inputs:
+      title:
+        description: 'Nome do Projeto'
+        required: true
+        type: string
+      url:
+        description: 'URL do Repositório'
+        required: true
+        type: string
+      subtitle:
+        description: 'Subtítulo / Descrição Resumida'
+        required: true
+        type: string
+      tech:
+        description: 'Tech Stack (ex: Python, MySQL, Power BI)'
+        required: true
+        type: string
+      impact:
+        description: 'Impacto & Métricas'
+        required: true
+        type: string
+      business:
+        description: 'Business Value'
+        required: true
+        type: string
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout Repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Executar Atualização do README
+        run: |
+          TITLE="${{ github.event.client_payload.title || inputs.title }}"
+          URL="${{ github.event.client_payload.url || inputs.url }}"
+          SUBTITLE="${{ github.event.client_payload.subtitle || inputs.subtitle }}"
+          TECH="${{ github.event.client_payload.tech || inputs.tech }}"
+          IMPACT="${{ github.event.client_payload.impact || inputs.impact }}"
+          BUSINESS="${{ github.event.client_payload.business || inputs.business }}"
+
+          python scripts/update_readme.py \
+            --title "$TITLE" \
+            --url "$URL" \
+            --subtitle "$SUBTITLE" \
+            --tech "$TECH" \
+            --impact "$IMPACT" \
+            --business "$BUSINESS"
+
+      - name: Validar Renderização do Markdown
+        run: |
+          python scripts/validate_markdown.py README.md
+
+      - name: Commit e Push Automático
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "docs: update README.md via validated automated dispatch"
+          file_pattern: 'README.md'
