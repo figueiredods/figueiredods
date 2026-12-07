@@ -1,7 +1,5 @@
 ### Hi there, I'm Daniel 👋
-##### 📊 Data Analyst & Compliance Analytics Specialist
-
-I turn financial and tax operations into auditable data: **exact-decimal reconciliation in Python**, **SQL star schemas**, **automated tests**, and **Power BI dashboards** for decision-makers.
+##### 📊 About Me
 
 * 🔭 **Currently building**: [VAT Reconciliation & Risk Analytics](https://github.com/figueiredods/vat-reconciliation-risk-analytics) — an EU cross-border VAT audit engine
 * 🌱 **Currently learning**: Advanced DAX Modeling, Financial Risk Analytics & Data Pipelines
